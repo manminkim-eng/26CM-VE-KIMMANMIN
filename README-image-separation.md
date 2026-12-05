@@ -16,7 +16,7 @@
 ## 디렉토리 구조
 
 ```
-KIMMANMIN-portfolio/
+26CM-VE-KIMMANMIN/
 ├── index.html
 └── assets/
     └── images/

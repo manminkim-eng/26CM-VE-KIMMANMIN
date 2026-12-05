@@ -1024,7 +1024,10 @@
   @media print {
     body::before { display: none; }
     .hero, .ve-bg, .contact-bg, footer { background: white !important; color: black !important; }
+    .hero *, .ve-bg :not(.ve-stat, .ve-stat *), .contact-bg *, footer * { color: #222 !important; }
+    .eyebrow, .ve-bg .n, .ve-bg .yr, .ve-bg .num, .hero sup { color: #a67c2a !important; }
     .hero h1 em, .sec-hd h2 span, .gold, .hero-stat .num, .ve-stat .big { color: #a67c2a !important; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 
   /* ---------- Hero backdrop image ---------- */
@@ -1320,7 +1323,7 @@
 
       <article class="cm-card reveal">
         <div class="ph">
-          <img src="assets/images/jeonju-convention-center.jpg" alt="전주 전시컨벤션센터 조감도 — 유선형 곡면 지붕의 복합 문화·컨벤션 시설" loading="lazy" />
+          <img decoding="async" width="1600" height="1131" src="assets/images/jeonju-convention-center.jpg" alt="전주 전시컨벤션센터 조감도 — 유선형 곡면 지붕의 복합 문화·컨벤션 시설" loading="lazy" />
           <div class="caption"><span class="loc">Jeonju · 2026→2027</span><span class="ix">01</span></div>
         </div>
         <div class="body">
@@ -1341,7 +1344,7 @@
 
       <article class="cm-card reveal">
         <div class="ph">
-          <img src="assets/images/jeonju-stadium.jpg" alt="전주 육상경기장 증축 및 야구장 건립 야간 조감도 — 스포츠 복합단지" loading="lazy" />
+          <img decoding="async" width="1600" height="1131" src="assets/images/jeonju-stadium.jpg" alt="전주 육상경기장 증축 및 야구장 건립 야간 조감도 — 스포츠 복합단지" loading="lazy" />
           <div class="caption"><span class="loc">Jeonju Sports Complex</span><span class="ix">02</span></div>
         </div>
         <div class="body">
@@ -1360,7 +1363,7 @@
 
       <article class="cm-card reveal">
         <div class="ph">
-          <img src="assets/images/iksan-central-city.jpg" alt="익산센트럴시티 신축공사 조감도 — 롯데시네마 복합 문화시설" loading="lazy" />
+          <img decoding="async" width="1600" height="1136" src="assets/images/iksan-central-city.jpg" alt="익산센트럴시티 신축공사 조감도 — 롯데시네마 복합 문화시설" loading="lazy" />
           <div class="caption"><span class="loc">Iksan · 273억</span><span class="ix">03</span></div>
         </div>
         <div class="body">
@@ -1380,7 +1383,7 @@
 
       <article class="cm-card reveal">
         <div class="ph">
-          <img src="assets/images/iksan-eoyang-residential.jpg" alt="익산시 어양동 도시형생활주택 신축 조감도 — 지상20층 고층 아파트" loading="lazy" />
+          <img decoding="async" width="1600" height="1170" src="assets/images/iksan-eoyang-residential.jpg" alt="익산시 어양동 도시형생활주택 신축 조감도 — 지상20층 고층 아파트" loading="lazy" />
           <div class="caption"><span class="loc">Iksan Eoyang · 470억</span><span class="ix">04</span></div>
         </div>
         <div class="body">
@@ -1444,7 +1447,7 @@
 
         <figure style="margin:0;background:var(--ivory);border:1px solid var(--line-soft);overflow:hidden;">
           <div style="aspect-ratio:4/3;overflow:hidden;position:relative;">
-            <img src="assets/images/jewelry-industrial-center.jpg" alt="주얼리 집적산업센터 조감도" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img loading="lazy" decoding="async" width="1600" height="1000" src="assets/images/jewelry-industrial-center.jpg" alt="주얼리 집적산업센터 조감도" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
           <figcaption style="padding:20px 22px;">
             <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.24em;color:var(--gold-500);text-transform:uppercase;margin-bottom:8px;">Industry · Iksan</div>
@@ -1455,7 +1458,7 @@
 
         <figure style="margin:0;background:var(--ivory);border:1px solid var(--line-soft);overflow:hidden;">
           <div style="aspect-ratio:4/3;overflow:hidden;position:relative;">
-            <img src="assets/images/iksan-jewelry-rd-center.jpg" alt="익산패션주얼리 공동R&D센터 조감도" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img loading="lazy" decoding="async" width="1600" height="1130" src="assets/images/iksan-jewelry-rd-center.jpg" alt="익산패션주얼리 공동R&D센터 조감도" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
           <figcaption style="padding:20px 22px;">
             <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.24em;color:var(--gold-500);text-transform:uppercase;margin-bottom:8px;">R&amp;D · Iksan</div>
@@ -1483,7 +1486,7 @@
 
         <figure style="margin:0;background:var(--ivory);border:1px solid var(--line-soft);overflow:hidden;">
           <div style="aspect-ratio:4/3;overflow:hidden;position:relative;">
-            <img src="assets/images/gunsan-namjung-middle.jpg" alt="군산남중학교 이전신축 조감도 — 교사동·운동장 전경" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <img decoding="async" width="988" height="767" src="assets/images/gunsan-namjung-middle.jpg" alt="군산남중학교 이전신축 조감도 — 교사동·운동장 전경" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
           </div>
           <figcaption style="padding:20px 22px;">
             <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.24em;color:var(--gold-500);text-transform:uppercase;margin-bottom:8px;">Education · Gunsan</div>
@@ -1494,7 +1497,7 @@
 
         <figure style="margin:0;background:var(--ivory);border:1px solid var(--line-soft);overflow:hidden;">
           <div style="aspect-ratio:4/3;overflow:hidden;position:relative;">
-            <img src="assets/images/gunsan-sangil-high.jpg" alt="군산상일고등학교 이전신축 야간 조감도 — 교사동·체육관·운동장" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <img decoding="async" width="1600" height="1131" src="assets/images/gunsan-sangil-high.jpg" alt="군산상일고등학교 이전신축 야간 조감도 — 교사동·체육관·운동장" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
           </div>
           <figcaption style="padding:20px 22px;">
             <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.24em;color:var(--gold-500);text-transform:uppercase;margin-bottom:8px;">Education · Gunsan</div>
@@ -1754,7 +1757,7 @@
       <span class="on" aria-current="page">건설사업관리 · 가치공학</span>
       <a href="https://manminkim-eng.github.io/career/">경력 대시보드</a>
     </div>
-    <div class="mm-arc-ver">건설사업관리 · 가치공학 · Ver 1.1.4 · 2026-11-12</div>
+    <div class="mm-arc-ver">건설사업관리 · 가치공학 · Ver 1.1.5 · 2026-12-05</div>
   </div>
 </nav>
 
@@ -1762,7 +1765,7 @@
 <footer>
   <div class="wrap foot">
     <div>© 2026 <span class="g">KIM MANMIN</span> · Architect &amp; CVS</div>
-    <div>CM · VE Portfolio · Ver 1.1.4 · 2026-11-12</div>
+    <div>CM · VE Portfolio · Ver 1.1.5 · 2026-12-05</div>
   </div>
 </footer>
 
