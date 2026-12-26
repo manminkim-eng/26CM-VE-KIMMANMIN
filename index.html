@@ -35,7 +35,7 @@
 <link rel="icon" type="image/png" href="assets/profile/logo-128.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-/* CM · VE 아카이브 Ver 1.2.1 — 홈페이지(KIMMANMIN)와 같은 색 · 글꼴 · 줄 높이. 줄 높이는 --row 한 곳에서 바꾼다 */
+/* CM · VE 아카이브 Ver 1.2.2 — 홈페이지(KIMMANMIN)와 같은 색 · 글꼴 · 줄 높이. 줄 높이는 --row 한 곳에서 바꾼다 */
 :root{--y:#e89c07;--ink:#1b2750;--sub:#4b567c;--paper:#f3f5fa;--line:#cdd4e6;--link:#23408f;--g:clamp(18px,4vw,48px);--row:48px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}ul{list-style:none;padding:0}
 body{font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.01em;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -79,6 +79,11 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 .sp-l .hero{padding-bottom:4mm}.sp-l .hero img{aspect-ratio:5/2}.sp-l .cml dl{columns:2;column-gap:8mm}.sp-l dl div{break-inside:avoid}.sp-l .q{min-height:6.3mm}.sp-l .q:has(small){min-height:9.5mm}
 .sp-x{display:none!important}.sp-pg .sp-f{break-before:page;padding-top:0}.sp-1{padding-top:0!important}}
 </style>
+<style>
+/* Ver 1.2.2 — 하단 카드 줄 없이 낮게 (화면만, 인쇄는 그대로). 포트폴리오와 같은 값 */
+@media screen{footer{padding:14px 0 12px}footer .w{gap:4px 40px}.bt>*{min-height:44px}.cp{border-top:0;padding-top:0}}
+@media screen and (max-width:760px){footer .w{gap:8px}.cp{gap:0}}
+</style>
 <style id="mm-page">@media print{@page{size:A4 portrait;margin:14mm 12mm 22mm 14mm}}</style>
 <script>
 (function(){
@@ -95,7 +100,7 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 </script>
 </head>
 <body>
-<header id="hero-anchor"><div class="w"><a class="br" href="#hero-anchor"><img src="assets/profile/logo-128.png" alt="ARCHITECT KIM MANMIN 로고" width="128" height="128"><b>김만민 건축사</b><span>CM · VE 실적</span></a><nav aria-label="구역"><a href="#quals">자격</a><a href="#cm">CM</a><a href="#ve">VE</a><a href="#why">강점</a><a href="#contact">문의</a><a href="https://manminkim-eng.github.io/KIMMANMIN/">MANMIN 홈</a></nav></div></header>
+<header id="hero-anchor"><div class="w"><a class="br" href="#top" aria-label="첫 화면으로 — 김만민 건축사"><img src="assets/profile/logo-128.png" alt="ARCHITECT KIM MANMIN 로고" width="128" height="128"><b>김만민 건축사</b><span>CM · VE 실적</span></a><nav aria-label="구역"><a href="#quals">자격</a><a href="#cm">CM</a><a href="#ve">VE</a><a href="#why">강점</a><a href="#contact">문의</a><a href="https://manminkim-eng.github.io/KIMMANMIN/">MANMIN 홈</a></nav></div></header>
 <main>
 <div class="w" id="intro"><div class="hero"><div><h1>건설사업관리와<br>가치공학 실적</h1><p>건축사 · 국제공인 VE 전문가(CVS) 김만민이 수행한 공공 · 민간 건설사업관리(CM) · 감리 10건과 설계 경제성 검토(VE) 20건을 한 문서에 정리했습니다. 대한건축사협회와 한국엔지니어링협회에 신고되어 경력증명서로 출력할 수 있는 실적만 담았습니다.</p></div><figure><img src="assets/images/jeonju-convention-center.jpg" alt="전주 전시컨벤션센터 조감도" width="1600" height="1131" fetchpriority="high"><figcaption>전주 전시컨벤션센터 건립공사 · 감독권한대행 CM</figcaption></figure></div>
 <div class="num"><div><b class="mm-days">11,678일</b><span>건설기술인 경력(1993년부터)</span></div><div><b>1,812일</b><span>CM · 감리 10건</span></div><div><b>1,336일</b><span>VE 20건</span></div><div><b>10개 이상</b><span>국가자격</span></div></div></div>
@@ -157,7 +162,7 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 </main>
 <footer><div class="w"><nav class="arc" aria-label="MANMIN 아카이브"><a href="https://manminkim-eng.github.io/KIMMANMIN-portfolio/">건축 포트폴리오</a><b aria-current="page">건설사업관리 · 가치공학</b><a href="https://manminkim-eng.github.io/career/">경력 대시보드</a></nav>
 <div class="bt"><a class="p" href="https://manminkim-eng.github.io/KIMMANMIN/#contact">문의하기</a><button type="button" id="pdf">PDF 출력</button></div>
-<p class="cp"><span>© 2026 KIM MANMIN · Architect &amp; CVS</span><span>건설사업관리 · 가치공학 · Ver 1.2.1 · 2026-12-26</span></p></div></footer>
+<p class="cp"><span>© 2026 KIM MANMIN · Architect &amp; CVS</span><span>건설사업관리 · 가치공학 · Ver 1.2.2 · 2026-12-26</span></p></div></footer>
 <script>
 /* 진행 중인 사업은 노란 막대(끝나는 날이 지나면 남색) */
 document.querySelectorAll('.tl[data-e]').forEach(function(t){if(Date.now()<Date.parse(t.dataset.e+'T23:59:59+09:00'))t.classList.add('now')});
