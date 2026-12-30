@@ -86,6 +86,20 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 @media screen{footer{padding:14px 0 12px}footer .w{gap:4px 40px}.bt>*{min-height:44px}.cp{border-top:0;padding-top:0}}
 @media screen and (max-width:760px){footer .w{gap:8px}.cp{gap:0}}
 </style>
+<style>
+/* 포상 — 홈피 자문활동 · 포트폴리오 · CM·VE 가 같은 모양(한 곳을 고치면 함께) */
+.aw{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}.aw a{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border-top:2px solid var(--ink);padding-top:16px;color:inherit;text-decoration:none}.aw img{display:block;height:var(--awh,190px);width:auto;border:1px solid var(--line);background:#fff}.aw small{display:block;font-size:14px;color:var(--sub)}.aw b{display:block;font-size:20px;line-height:1.35;margin:4px 0;color:var(--ink)}.aw i{font-style:normal;display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--link)}
+@media screen and (max-width:760px){.aw{grid-template-columns:1fr}.aw a{gap:16px}.aw img{height:150px}.aw b{font-size:18px}.aw small,.aw i{font-size:15px}}
+@media print{.aw{gap:4mm 7mm}.aw a{break-inside:avoid;gap:4mm;padding-top:3mm;border-top-width:1px}.aw img{height:38mm}.aw b{font-size:10.5pt}.aw small{font-size:8.3pt}.aw i{display:none}}
+#awards h2{margin-bottom:16px}
+#lb{margin:auto;border:0;padding:0;background:#fff;color:var(--ink);width:min(960px,calc(100vw - 24px));max-width:none;max-height:94vh}#lb::backdrop{background:rgba(16,23,50,.82)}#lb img{display:block;width:auto;max-width:100%;margin:auto;height:auto;max-height:calc(94vh - 116px)}#lb p{padding:10px 16px;margin:0;font-weight:700}#lb button{width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+@media print{#lb{display:none!important}}
+</style>
+<style id="mm-ch">
+/* 개별 화면 — 메뉴마다 한 화면(홈피 v5.34와 같은 방식). 인쇄는 전체 한 문서 그대로. 묶음은 아래 #mm-chapter 의 G 와 맞춤 */
+@media screen{html[data-ch] body{display:flex;flex-direction:column;min-height:calc(100vh + 1px);min-height:calc(100svh + 1px)}html[data-ch] main{flex:1 0 auto}html[data-ch] footer{margin-top:48px}html[data-ch] main>section.w{padding-top:44px}html[data-ch=home] main>:is(#quals,#awards,#cm,#ve,#why,#contact){display:none}html[data-ch=quals] main>:not(#quals,#awards){display:none}html[data-ch=cm] main>:not(#cm){display:none}html[data-ch=ve] main>:not(#ve){display:none}html[data-ch=why] main>:not(#why,#contact){display:none}header nav a{box-shadow:inset 0 0 var(--y)}header nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}}
+@media screen and (min-width:1001px){html[data-ch=home] .hero img{aspect-ratio:auto;height:clamp(280px,calc(100vh - 445px),600px)}}@media screen and (min-width:1001px) and (min-height:850px){html[data-ch=home] .hero{grid-template-columns:.8fr 1.4fr}}
+</style>
 <style id="mm-page">@media print{@page{size:A4 portrait;margin:14mm 12mm 22mm 14mm}}</style>
 <script>
 (function(){
@@ -102,7 +116,35 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 </script>
 </head>
 <body>
-<header id="hero-anchor"><div class="w"><a class="br" href="#top" aria-label="첫 화면으로 — 김만민 건축사"><img src="assets/profile/logo-128.png" alt="ARCHITECT KIM MANMIN 로고" width="128" height="128"><b>김만민 건축사</b><span>CM · VE 실적</span></a><nav aria-label="구역"><a href="#quals">자격</a><a href="#cm">CM</a><a href="#ve">VE</a><a href="#why">강점</a><a href="#contact">문의</a><a href="https://manminkim-eng.github.io/KIMMANMIN/">MANMIN 홈</a></nav></div></header>
+<header id="hero-anchor"><div class="w"><a class="br" href="#top" aria-label="첫 화면으로 — 김만민 건축사"><img src="assets/profile/logo-128.png" alt="ARCHITECT KIM MANMIN 로고" width="128" height="128"><b>김만민 건축사</b><span>CM · VE 실적</span></a><nav aria-label="구역"><a href="#quals">자격</a><a href="#cm">CM</a><a href="#ve">VE</a><a href="#why">강점</a><a href="https://manminkim-eng.github.io/KIMMANMIN/">MANMIN 홈</a></nav></div></header>
+<script id="mm-chapter">
+(function(){
+  if(!(window.CSS&&CSS.supports&&CSS.supports("selector(:not(a,b))")))return;   /* 옛 브라우저는 예전처럼 한 페이지 */
+  var G={'quals':['quals','awards'],'cm':['cm'],'ve':['ve'],'why':['why','contact']};
+  var D=document,H=D.documentElement,T=D.title,tm=0,R={};
+  for(var k in G)G[k].forEach(function(x){R[x]=k});
+  function id(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}}
+  function chapter(){var i=id(),e=i&&D.getElementById(i),s=e&&e.closest('main>*');return R[s?s.id:i]||'home'}
+  function show(){
+    var c=H.dataset.ch=chapter(),t='';
+    D.querySelectorAll('header nav a').forEach(function(a){if(a.getAttribute('href')!=='#'+c){a.removeAttribute('aria-current');return}a.setAttribute('aria-current','page');t=a.textContent});
+    D.title=t?t+' — '+T:T;return c}
+  show();
+  D.addEventListener('DOMContentLoaded',show);
+  addEventListener('popstate',function(){clearTimeout(tm);show()});
+  function keep(){clearTimeout(tm);try{history.replaceState(Object.assign({},history.state,{mmY:Math.round(scrollY)}),'')}catch(e){}}
+  addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(keep,200)},{passive:true});
+  addEventListener('scrollend',keep);
+  addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"]'))keep()},true);
+  addEventListener('hashchange',function(){
+    var c=show(),i=id(),e=i&&D.getElementById(i),y=history.state&&history.state.mmY,f=D.getElementById(c==='home'?'intro':c);
+    D.querySelectorAll('dialog[open]').forEach(function(d){d.close()});
+    f.tabIndex=-1;f.style.outline='none';f.focus({preventScroll:true});
+    if(y!=null)setTimeout(function(){scrollTo({top:y,behavior:'instant'})},0);
+    else if(!e||i===c||i==='top')scrollTo({top:0,behavior:'instant'});
+    else setTimeout(function(){e.scrollIntoView({behavior:'instant'})},0)});
+})();
+</script>
 <main>
 <div class="w" id="intro"><div class="hero"><div><h1>건설사업관리와<br>가치공학 실적</h1><p>건축사 · 국제공인 VE 전문가(CVS) 김만민이 수행한 공공 · 민간 건설사업관리(CM) · 감리 10건과 설계 경제성 검토(VE) 20건을 한 문서에 정리했습니다. 대한건축사협회와 한국엔지니어링협회에 신고되어 경력증명서로 출력할 수 있는 실적만 담았습니다.</p></div><figure><img src="assets/images/jeonju-convention-center.jpg" alt="전주 전시컨벤션센터 조감도" width="1600" height="1131" fetchpriority="high"><figcaption>전주 전시컨벤션센터 건립공사 · 감독권한대행 CM</figcaption></figure></div>
 <div class="num"><div><b class="mm-days">11,678일</b><span>건설기술인 경력(1993년부터)</span></div><div><b>1,812일</b><span>CM · 감리 10건</span></div><div><b>1,336일</b><span>VE 20건</span></div><div><b>10개 이상</b><span>국가자격</span></div></div></div>
@@ -110,6 +152,11 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 <section class="w" id="quals"><h2>자격</h2><p class="ld">CVS와 VMP를 함께 가진 건축사입니다. 설계 VE를 수행할 수 있는 사람은 국토교통부 지침 제50조가 정하며, VE 수행 경력자와 VE 전문기관이 인정한 최고수준 자격 소지자 등이 포함됩니다. 해당 사업의 원안 설계자는 제외됩니다.</p>
 <ul class="list"><li class="q"><b>CVS</b><span>국제공인 VE 전문가<small>Certified Value Specialist</small></span><span>SAVE International<small>자격번호 202307010</small></span><span>2023.07.31</span></li><li class="q"><b>VMP</b><span>가치혁신전문가<small>Value Methodology Practitioner</small></span><span>한국가치경영협회(SKVM)<small>자격번호 VMP2307-C340</small></span><span>2023.07.28</span></li><li class="q"><b>건축사</b><span>#20072</span><span>대한건축사협회</span><span></span></li></ul>
 <h3 class="sh">VE 전문교육 107시간</h3><ul class="list t"><li class="q"><b>40시간</b><span>VMF-1 과정(가치방법론)</span><span>한국가치경영협회(SAVE)</span><span>2022.10</span></li><li class="q"><b>32시간</b><span>VMF-2 과정(가치방법론)</span><span>한국가치경영협회(SAVE)</span><span>2023.01</span></li><li class="q"><b>35시간</b><span>건설VE전문 전문교육</span><span>건설기술호남교육원</span><span>2009.10</span></li></ul></section>
+
+<section class="w" id="awards"><h2>포상</h2><div class="aw">
+<a href="assets/advisory/표창패_익산_2026_12.webp" data-g="adv" data-t="익산시장 표창" data-s="시정발전 유공"><img src="assets/advisory/표창패_익산_2026_12.webp" alt="" width="1100" height="1364" loading="lazy" decoding="async"><span><small>2026.12.29</small><b>익산시장 표창</b><small>시정발전 유공</small><i>표창패 보기</i></span></a>
+<a href="assets/advisory/표창장_전북_2026_12.webp" data-g="adv" data-t="전북특별자치도 도지사 표창" data-s="주거복지 업무 유공"><img src="assets/advisory/표창장_전북_2026_12.webp" alt="" width="1100" height="1567" loading="lazy" decoding="async"><span><small>2026.12.17</small><b>전북특별자치도 도지사 표창</b><small>주거복지 업무 유공</small><i>표창장 보기</i></span></a>
+</div></section>
 
 <section class="w" id="cm"><h2>건설사업관리 · 감리 10건</h2><p class="ld">건설사업관리(CM)는 발주처의 입장에서 설계 · 시공 · 준공을 통합 관리하는 용역입니다. 건축사의 설계 이해와 CVS의 VE 역량, <span class="mm-career nb">32년</span> 현장 경험으로 공기 · 원가 · 품질을 함께 봅니다.</p>
 <div class="ph4"><figure><img src="assets/images/gunsan-namjung-middle.jpg" alt="군산남중학교 이전신축 조감도" width="988" height="767" loading="lazy" decoding="async"><figcaption>군산남중학교 이전신축</figcaption></figure><figure><img src="assets/images/iksan-eoyang-residential.jpg" alt="익산 어양동 도시형생활주택 조감도" width="1600" height="1170" loading="lazy" decoding="async"><figcaption>익산 어양동 도시형생활주택</figcaption></figure><figure><img src="assets/images/iksan-central-city.jpg" alt="익산센트럴시티 조감도" width="1600" height="1136" loading="lazy" decoding="async"><figcaption>익산센트럴시티</figcaption></figure><figure><img src="assets/images/jewelry-industrial-center.jpg" alt="주얼리 집적산업센터 조감도" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>주얼리 집적산업센터</figcaption></figure></div>
@@ -164,14 +211,19 @@ p{break-inside:avoid}#cm{break-before:page;padding-top:0}#ve{break-inside:avoid}
 </main>
 <footer><div class="w"><nav class="arc" aria-label="MANMIN 아카이브"><a href="https://manminkim-eng.github.io/KIMMANMIN-portfolio/">건축 포트폴리오</a><b aria-current="page">건설사업관리 · 가치공학</b><a href="https://manminkim-eng.github.io/career/">경력 대시보드</a></nav>
 <div class="bt"><a class="p" href="https://manminkim-eng.github.io/KIMMANMIN/#contact">문의하기</a><button type="button" id="pdf">PDF 출력</button></div>
-<p class="cp"><span>© 2026 KIM MANMIN · Architect &amp; CVS</span><span>건설사업관리 · 가치공학 · Ver 1.2.4 · 2026-12-28</span></p></div></footer>
+<p class="cp"><span>© 2026 KIM MANMIN · Architect &amp; CVS</span><span>건설사업관리 · 가치공학 · Ver 1.3.0 · 2026-12-30</span></p></div></footer>
+<dialog id="lb" aria-label="크게 보기"><img alt=""><p></p><button type="button">닫기</button></dialog>
 <script>
+/* 표창 크게 보기 */
+(function(){var l=document.getElementById('lb'),m=l.querySelector('img');if(!l.showModal)return;
+document.querySelectorAll('.aw a').forEach(function(a){a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();m.src=a.getAttribute('href');m.alt=a.dataset.t;l.querySelector('p').textContent=a.dataset.t+' · '+a.dataset.s;l.showModal()}});
+l.onclick=function(e){if(e.target===l||e.target.tagName==='BUTTON')l.close()};l.addEventListener('close',function(){m.removeAttribute('src')})})();
 /* 진행 중인 사업은 노란 막대(끝나는 날이 지나면 남색) */
 document.querySelectorAll('.tl[data-e]').forEach(function(t){if(Date.now()<Date.parse(t.dataset.e+'T23:59:59+09:00'))t.classList.add('now')});
 /* PDF 출력 — 구간 · 용지 방향 고르기(홈페이지 v5.5와 같은 방식). 구간은 아래 U 에만 적는다 */
 (function(){
   var D=document,H=D.documentElement,q=function(s){return [].slice.call(D.querySelectorAll(s))},pg=D.getElementById('mm-page');
-  var U=[['첫 화면','#intro'],['자격','#quals'],['건설사업관리','#cm'],['가치공학','#ve'],['강점','#why'],['문의','#contact,footer']];
+  var U=[['첫 화면','#intro'],['자격','#quals'],['포상','#awards'],['건설사업관리','#cm'],['가치공학','#ve'],['강점','#why'],['문의','#contact,footer']];
   var sel=null,land=false,pgs=false,shut=[],title=null,busy=false;
   var two=function(v){return (v<10?'0':'')+v};
   function name(){return !sel?'':sel.length===1?U[sel[0]][0]:sel.length+'개 구간'}
