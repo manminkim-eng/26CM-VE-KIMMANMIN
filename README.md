@@ -1,7 +1,7 @@
 # 건설사업관리 · 가치공학 포트폴리오 (김만민 건축사)
 
 - 주소: https://manminkim-eng.github.io/26CM-VE-KIMMANMIN/
-- 판: Ver 1.3.0 · 2026-12-30 (화면 하단 표기와 같게 관리)
+- 판: Ver 1.3.1 · 2026-12-30 (화면 하단 표기와 같게 관리)
 - 화면: 메뉴마다 한 화면(홈피와 같은 방식). 구간 묶음은 `#mm-chapter` 의 `G` 와 `#mm-ch` CSS 를 함께 고친다. 인쇄는 전체 한 문서.
 - 형태: 정적 단일 `index.html`(빌드 없음, GitHub Pages `main` 루트)
 - 저작권: `LICENSE` 참고(모든 권리 보유)
